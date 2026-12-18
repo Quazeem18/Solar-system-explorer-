@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore planetary facts and compare the worlds in our solar system.">
+  <title>Explore Our Solar System Through Data</title>
+  <style>
+    :root {
+      --ink: #20242a;
+      --muted: #6d747c;
+      --line: #d5d8dc;
+      --panel: #aebbc9;
+      --paper: #fff;
+      --soft: #f6f7f8;
+      --accent: #263746;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #202020;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .page {
+      width: min(100%, 1080px);
+      margin: 0 auto;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    header {
+      min-height: 66px;
+      padding: 17px 5.5%;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      background: #e9edf0;
+      font-size: 16px;
+    }
+    main section { padding: 48px 5.5%; }
+    .hero {
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy { max-width: 540px; }
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      max-width: 470px;
+      margin-bottom: 13px;
+      font-size: clamp(30px, 4.5vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+    }
+    h2 {
+      margin-bottom: 10px;
+      font-size: clamp(20px, 2.4vw, 25px);
+      line-height: 1.25;
+      letter-spacing: -.35px;
+    }
+    .intro, .section-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .hero-actions { display: flex; gap: 25px; margin-top: 25px; }
+    .hero-actions a {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 4px;
+    }
+    .hero-actions a:hover, footer a:hover { opacity: .65; }
+    .media-section { border-bottom: 1px solid var(--line); }
+    .media-frame {
+      position: relative;
+      width: 100%;
+      height: clamp(210px, 36vw, 390px);
+      margin-top: 25px;
+      overflow: hidden;
+      border-radius: 17px;
+      background: var(--panel);
+    }
+    .media-frame video, .media-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .media-frame video { background: #aebbc9; }
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 38px;
+      pointer-events: none;
+    }
+    figure { margin: 25px 0 0; }
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 24px; }
+    table {
+      width: 100%;
+      min-width: 690px;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+    caption {
+      padding: 0 0 12px;
+      text-align: left;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    th, td { border: 1px solid #777; padding: 11px 9px; }
+    thead th { background: #f1f2f3; font-weight: 700; }
+    tbody th[scope="rowgroup"] { background: #f7f7f7; font-weight: 700; }
+    tbody th[scope="row"] { font-weight: 600; }
+    tbody tr:nth-child(even) td { background: #fafafa; }
+    .contact-section { border-top: 1px solid var(--line); }
+    .contact-section .section-copy { margin-bottom: 23px; }
+    form { max-width: 520px; }
+    .field { margin-bottom: 17px; }
+    label, legend { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d4d7da;
+      border-radius: 3px;
+      background: white;
+      color: var(--ink);
+      padding: 12px 13px;
+      font: inherit;
+      font-size: 12px;
+    }
+    input, select { min-height: 42px; }
+    textarea { min-height: 105px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #aebbc9; outline-offset: 1px; }
+    fieldset { border: 0; padding: 0; margin: 20px 0; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 18px; }
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      font-weight: 400;
+    }
+    .choice input { width: auto; min-height: auto; accent-color: var(--accent); }
+    .hint { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    button {
+      min-width: 150px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 3px;
+      background: #b9bdc1;
+      color: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #667482; }
+    button:disabled { opacity: .65; cursor: wait; }
+    .form-status {
+      display: none;
+      max-width: 520px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border: 1px solid;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .form-status.is-visible { display: block; }
+    .form-status.is-success { color: #17643a; background: #edf8f1; border-color: #a8d8b9; }
+    .form-status.is-error { color: #9b2525; background: #fff1f1; border-color: #e6b4b4; }
+    .form-status.is-pending { color: #34495e; background: #f0f4f8; border-color: #c6d2de; }
+    footer {
+      padding: 35px 5.5% 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .footer-top { display: flex; flex-wrap: wrap; gap: 55px; padding-bottom: 28px; }
+    footer h2 { color: var(--ink); font-size: 14px; }
+    footer ul { list-style: none; margin: 0; padding: 0; }
+    footer li { margin: 6px 0; }
+    footer a { color: inherit; text-decoration: none; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-bottom { align-items: flex-start; }
+    .footer-credit { display: flex; flex-direction: column; gap: 7px; }
+    .legal { display: flex; flex-wrap: wrap; gap: 18px; }
+    @media (max-width: 600px) {
+      main section { padding: 38px 6%; }
+      .hero { min-height: 310px; }
+      .media-frame { border-radius: 12px; }
+      .footer-top { gap: 30px; }
+      .footer-bottom { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#top" aria-label="Solar System Explorer home">
+        <span>Logo</span><span class="brand-mark" aria-hidden="true">🪐</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">Explore Our Solar System Through Data</h1>
+          <p class="intro">Understand the planets as you get to know them. By the measurable facts, from size and mass to gravity and density, this space journey brings the solar system into a clear, data-driven view.</p>
+          <nav class="hero-actions" aria-label="Main links">
+            <a href="#planetary-facts">Explore Data</a>
+            <a href="#contact">Contact Us</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="media-section" aria-labelledby="data-heading">
+        <h2 id="data-heading">How Planetary Data Helps Us Understand Space</h2>
+        <p class="section-copy">Planetary science goes beyond images. Comparing mass, diameter, gravity, and density helps us gain insight into how planets form, behave, and interact within the solar system.</p>
+        <div class="media-frame">
+          <!-- NASA Scientific Visualization Studio: Our Solar System -->
+          <video controls autoplay muted loop playsinline preload="metadata" width="960" height="540" poster="https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030700/a030710/planets3x3_pluto_colorMercury_axis_tilt_1080p-00001_print.jpg">
+            <source src="https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030700/a030710/planets3x3_pluto_colorMercury_axis_tilt_720p.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </div>
+      </section>
+
+      <section class="media-section" aria-labelledby="visual-heading">
+        <h2 id="visual-heading">Visualizing the Differences Between Planets</h2>
+        <p class="section-copy">Each planet in our solar system has unique physical characteristics. Visual comparisons help highlight how vastly different terrestrial planets are from gas giants and ice giants.</p>
+        <figure>
+          <div class="media-frame">
+            <img src="https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030700/a030710/planets3x3_pluto_colorMercury_axis_tilt_1080p-00001_print.jpg" alt="Nine solar system worlds displayed in a three-by-three layout, including Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto." width="960" height="540">
+          </div>
+          <figcaption>NASA’s planetary portrait: a side-by-side look at the varied colours, surfaces, and appearances of the planets and Pluto.</figcaption>
+        </figure>
+      </section>
+
+      <section id="planetary-facts" aria-labelledby="facts-heading">
+        <h2 id="facts-heading">Planetary Facts at a Glance</h2>
+        <p class="section-copy">Below is a comparative table of major planets in our solar system. The data highlights key physical properties used by astronomers and researchers worldwide.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Data about the planets of our solar system (planetary facts table).</caption>
+            <thead>
+              <tr>
+                <th scope="col">Planet Group</th>
+                <th scope="col">Name</th>
+                <th scope="col">Mass (10²⁴ kg)</th>
+                <th scope="col">Diameter (km)</th>
+                <th scope="col">Density (kg/m³)</th>
+                <th scope="col">Gravity (m/s²)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="4">Terrestrial Planets</th><th scope="row">Mercury</th><td>0.330</td><td>4,879</td><td>5,427</td><td>3.7</td></tr>
+              <tr><th scope="row">Venus</th><td>4.87</td><td>12,104</td><td>5,243</td><td>8.9</td></tr>
+              <tr><th scope="row">Earth</th><td>5.97</td><td>12,756</td><td>5,514</td><td>9.8</td></tr>
+              <tr><th scope="row">Mars</th><td>0.642</td><td>6,792</td><td>3,933</td><td>3.7</td></tr>
+              <tr><th scope="rowgroup" rowspan="2">Gas Giants</th><th scope="row">Jupiter</th><td>1,898</td><td>142,984</td><td>1,326</td><td>23.1</td></tr>
+              <tr><th scope="row">Saturn</th><td>568</td><td>120,536</td><td>687</td><td>9.0</td></tr>
+              <tr><th scope="rowgroup" rowspan="2">Ice Giants</th><th scope="row">Uranus</th><td>86.8</td><td>51,118</td><td>1,270</td><td>8.7</td></tr>
+              <tr><th scope="row">Neptune</th><td>102</td><td>49,528</td><td>1,638</td><td>11.0</td></tr>
+              <tr><th scope="rowgroup">Dwarf Planets</th><th scope="row">Pluto</th><td>0.0130</td><td>2,377</td><td>1,854</td><td>0.62</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Have Questions About Planetary Science?</h2>
+        <p class="section-copy">Interested in learning more about space, astronomy, or how planetary data is collected and analysed? Reach out, and we’ll get back to you.</p>
+        <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+        <form id="contact-form" action="https://formsubmit.co/princequazeemagbatogun@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New message from Solar System Explorer">
+          <input type="hidden" name="_template" value="table">
+          <div class="field">
+            <label for="full-name">Full Name*</label>
+            <input id="full-name" name="full-name" type="text" placeholder="Full name" minlength="10" maxlength="20" required>
+          </div>
+          <div class="field">
+            <label for="email">Email*</label>
+            <input id="email" name="email" type="email" placeholder="example@example.com" required>
+          </div>
+          <div class="field">
+            <label for="city">City*</label>
+            <select id="city" name="city" required>
+              <option value="" selected disabled>Choose city</option>
+              <option>Ijebu Ode</option>
+              <option>Igbeba</option>
+              <option>Itoro</option>
+              <option>Molipa</option>
+              <option>Porogun</option>
+              <option>Oke-Awa</option>
+              <option>Imoru</option>
+              <option>Odo-Egbo</option>
+              <option>Isiwo</option>
+              <option>Iwesi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number*</label>
+            <input id="phone" name="phone" type="tel" placeholder="Please enter a valid phone number" maxlength="11" pattern="[0-9]{11}" title="Enter an 11-digit phone number" required>
+          </div>
+          <div class="field">
+            <label for="message">Message*</label>
+            <textarea id="message" name="message" maxlength="100" placeholder="Enter your message" required></textarea>
+            <span class="hint">100 characters maximum.</span>
+          </div>
+
+          <fieldset>
+            <legend>How should we contact you?*</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="contact-method" value="Phone" required> Phone</label>
+              <label class="choice"><input type="radio" name="contact-method" value="Email"> Email</label>
+              <label class="choice"><input type="radio" name="contact-method" value="Mail"> Mail</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>How did you hear about us?*</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="checkbox" name="heard-about-us" value="Friend" required> Friend</label>
+              <label class="choice"><input type="checkbox" name="heard-about-us" value="TV or Radio"> TV / Radio</label>
+              <label class="choice"><input type="checkbox" name="heard-about-us" value="Others"> Others</label>
+            </div>
+          </fieldset>
+          <button id="submit-button" type="submit">Submit</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-top">
+        <div>
+          <h2>About</h2>
+          <ul>
+            <li><a href="#">Planetary Facts</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">What We Learned</a></li>
+            <li><a href="#">Guides</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-credit">
+          <span>© 2026 Agbatogun Quazeem. Design by Quazeem. All rights reserved.</span>
+          <nav class="legal" aria-label="Legal information">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms and Conditions</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const submitButton = document.getElementById('submit-button');
+
+    function showFormStatus(message, state) {
+      formStatus.textContent = message;
+      formStatus.className = `form-status is-visible is-${state}`;
+      formStatus.focus();
+    }
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) return;
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      showFormStatus('Sending your message. Please wait...', 'pending');
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/princequazeemagbatogun@gmail.com', {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        const result = await response.json();
+        if (!response.ok || result.success === false) {
+          throw new Error(result.message || 'The message could not be sent. Please try again.');
+        }
+
+        showFormStatus('Thank you! Your message has been submitted. If this is the first submission, check the inbox for princequazeemagbatogun@gmail.com and complete FormSubmit’s activation step so future messages can be delivered.', 'success');
+        contactForm.reset();
+      } catch (error) {
+        showFormStatus(error.message || 'Something went wrong. Please check your connection and try again.', 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit';
+      }
+    });
+  </script>
+</body>
+</html>
